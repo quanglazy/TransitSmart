@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+backups/
+tests/output/
+node_modules/
