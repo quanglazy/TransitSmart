@@ -4,6 +4,5 @@ node_modules
 !.env.example
 uploads
 data
-db_migration
 .git
 *.log
