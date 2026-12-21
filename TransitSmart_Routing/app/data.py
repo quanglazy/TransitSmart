@@ -121,8 +121,13 @@ class TransitData:
                 all_departures.append(trip.departures[0])
                 all_departures.append(trip.arrivals[-1])
 
-        self.service_start = min(all_departures)
-        self.service_end = max(all_departures)
+        if all_departures:
+            self.service_start = min(all_departures)
+            self.service_end = max(all_departures)
+        else:
+            print("WARNING: no stop_times/trips found in the database; routing will return no results")
+            self.service_start = 0
+            self.service_end = 0
 
     def _cell(self, lat, lng):
         size = 0.005
